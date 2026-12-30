@@ -1,0 +1,2 @@
+/* Logo grid: a short last row sits centered, so five logos leave no gap. */
+@media (width>760px){.pf-logos{display:flex;flex-wrap:wrap;justify-content:center}.pf-logos>.pf-slot{flex:0 0 calc((100% - 32px)/3)}}

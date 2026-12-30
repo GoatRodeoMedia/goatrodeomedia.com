@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Buckshot demonstration</title>
+<script>
+// It is always the start of the lunch rush in here: 12:10 PM in Ranchester today, then the clock runs normally.
+history.scrollRestoration='manual';
+(function(){var R=Date,P=null;try{P=parent!==window&&parent.__buck}catch(e){}
+var off=P?P.off:null;if(off==null){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(new R()),g=function(t){return +p.find(function(x){return x.type===t}).value};off=((12*60+10)*60-(g('hour')*3600+g('minute')*60+g('second')))*1000;if(P)P.off=off}
+function D(){var a=[].slice.call(arguments);return Reflect.construct(R,a.length?a:[R.now()+off],new.target||D)}
+D.prototype=R.prototype;D.now=function(){return R.now()+off};D.UTC=R.UTC;D.parse=R.parse;window.Date=D;
+// The cart and staff name stay in this frame's memory; nothing is saved on the visitor's device.
+['localStorage','sessionStorage'].forEach(function(n){var m={};try{Object.defineProperty(window,n,{configurable:true,value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}}}})}catch(e){}});
+// Scrolling to something must never move the page this sits in.
+Element.prototype.scrollIntoView=function(o){var h=document.querySelector('.bk-header'),y=this.getBoundingClientRect().top+scrollY-(h?h.offsetHeight+60:12);window.scrollTo({top:Math.max(0,y),behavior:o&&o.behavior||'auto'})};
+})();
+</script>
+<style>@font-face{font-family:"Alfa Slab One";src:url(fonts/alfa.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Bevan";src:url(fonts/bevan.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Rye";src:url(fonts/rye.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Bitter";src:url(fonts/bitter.woff2) format("woff2");font-weight:500 700;font-display:swap}@font-face{font-family:"Work Sans";src:url(fonts/work.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="app.css"></head><body><div id="app"></div><script type="module" src="app.js"></script></body></html>

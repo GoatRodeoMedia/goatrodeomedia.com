@@ -1,0 +1,155 @@
+/* /portfolio page (v1). Uses the site's tokens: --ink --panel --line --text --muted --blue --red --display --body. */
+.pf-hero{padding-top:168px}
+.pf-hero h1{font-size:clamp(44px,7.2vw,96px);line-height:1;letter-spacing:-.045em;max-width:14ch}
+.pf-hero h1 span{display:block;color:var(--blue)}
+.pf-lede{color:var(--text)!important;font-size:clamp(17px,1.8vw,21px);max-width:56ch;margin-top:28px}
+.pf-hero .pf-slot{margin-top:56px}
+
+.pf-block h2,.pf-offer h2{margin-bottom:8px}
+.pf-offer h2 span{display:block}
+.pf-line{max-width:56ch;margin-top:18px}
+
+/* ---- slots ---- */
+.pf-slot{position:relative;margin:0;border-radius:12px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.pf-empty{aspect-ratio:var(--ar,3/2);display:grid;place-content:center;gap:6px;text-align:center;padding:16px;color:var(--muted);font:600 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;border:1px dashed #68e0f84d;border-radius:11px;background:repeating-linear-gradient(135deg,#ffffff05 0 12px,#0000 12px 24px)}
+.pf-empty b{display:block;color:var(--blue);font:700 22px/1 var(--display);letter-spacing:-.02em}
+.pf-empty small{font-size:11px;letter-spacing:.1em;opacity:.8}
+/* filled slots */
+.pf-slot--whole img{display:block;width:100%;height:auto}               /* creatives / stills: never cropped */
+.pf-slot--shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top} /* screenshots: crop from top */
+.pf-slot--video{background:#000}
+.pf-slot--video video,.pf-slot--video .pf-play img{display:block;width:100%;height:auto}
+.pf-play{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;cursor:pointer}
+.pf-play[hidden]{display:none}
+.pf-play-icon{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;background:var(--blue);box-shadow:0 0 28px -4px #68e0f8b3,0 12px 30px -8px #000;transition:transform .3s,box-shadow .3s}
+.pf-play-icon::after{content:"";position:absolute;left:32px;top:25px;border-style:solid;border-width:15px 0 15px 23px;border-color:#0000 #0000 #0000 var(--ink)}
+@media (hover:hover){.pf-play:hover .pf-play-icon{transform:scale(1.08);box-shadow:0 0 40px -2px #68e0f8,0 12px 30px -8px #000}}
+.pf-play:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+
+/* ---- grids ---- */
+.pf-grid{display:grid;gap:28px;margin-top:44px}
+.pf-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pf-grid--tall{grid-template-columns:repeat(2,minmax(0,320px));justify-content:start}
+.pf-item{margin:0}
+.pf-item figcaption{margin-top:18px}
+.pf-item h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.02em;color:var(--text)}
+.pf-item figcaption p{margin-top:6px;font-size:15px;max-width:48ch}
+
+.pf-logos{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pf-logos .pf-slot{aspect-ratio:3/2;background:#fff;border-color:#ffffff26}
+.pf-logos .pf-slot:has(.pf-empty){background:var(--panel);border-color:var(--line)}
+.pf-logos .pf-empty{aspect-ratio:auto;width:100%;height:100%}
+.pf-logos img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}  /* whole logo, never cropped */
+
+/* ---- prospect panel ---- */
+.pf-prospect[hidden]{display:none}
+.pf-prospect-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:center;background:linear-gradient(165deg,#161a21,#0d0f14);border:1px solid var(--line);border-radius:20px;padding:clamp(28px,5vw,56px);box-shadow:inset 0 1px 0 #68e0f833,0 40px 70px -40px #000}
+.pf-prospect-copy p:not(.eyebrow){margin-top:18px;max-width:40ch}
+.pf-prospect h2 span{display:block}
+
+/* ---- offer ---- */
+.pf-cols{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pf-cols li{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:28px 26px}
+.pf-cols strong{display:block;font:700 22px/1.2 var(--display);letter-spacing:-.02em;color:var(--text)}
+.pf-cols li::before{content:"";display:block;width:32px;height:2px;background:var(--red);margin-bottom:18px}
+.pf-cols p{margin-top:10px;font-size:15px}
+
+.pf-contact-buttons{margin-top:36px}
+
+@media (width<=900px){
+  .pf-prospect-card{grid-template-columns:minmax(0,1fr)}
+  .pf-cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (width<=760px){
+  .pf-hero{padding-top:120px}
+  .pf-hero .pf-slot{margin-top:36px}
+  .pf-grid--2{grid-template-columns:minmax(0,1fr);gap:40px}
+  .pf-grid--tall{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pf-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  
+  .pf-play-icon{width:64px;height:64px;margin:-32px 0 0 -32px}
+  .pf-play-icon::after{left:26px;top:20px;border-width:12px 0 12px 18px}
+  .pf-contact-buttons .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.pf-play-icon{transition:none}}
+
+/* filled creatives: two-column flow, every piece at its own shape */
+.pf-flow{columns:2;column-gap:28px;margin-top:44px}
+.pf-flow .pf-item{break-inside:avoid;margin:0 0 44px}
+.pf-blue{max-width:720px;margin-top:36px}
+@media (width<=760px){.pf-flow{columns:1}.pf-flow .pf-item{margin-bottom:36px}}
+
+/* website screenshots that link to the live site */
+.pf-live{display:block;text-decoration:none;transition:border-color .25s,box-shadow .35s,transform .35s}
+.pf-live-tag{position:absolute;right:14px;bottom:14px;padding:8px 12px;border-radius:4px;background:#0a0b0fd9;color:var(--text);font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;border:1px solid #68e0f84d}
+@media (hover:hover){.pf-live:hover{border-color:var(--blue);box-shadow:0 0 28px -6px #68e0f8b3;transform:translateY(-2px)}.pf-live:hover .pf-live-tag{background:var(--blue);color:var(--ink)}}
+.pf-live:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.pf-live{transition:none}.pf-live:hover{transform:none}}
+
+/* Blue mascot video under the character sheet, phone-video size */
+.pf-blue-video{max-width:360px;margin-top:28px}
+
+/* Blue: character sheet and video side by side, same height */
+.pf-blue-row{display:grid;grid-template-columns:1fr .5625fr;gap:20px;align-items:start;margin-top:36px;max-width:1000px}
+.pf-blue-row .pf-blue,.pf-blue-row .pf-blue-video{max-width:none;margin-top:0}
+@media (width<=760px){.pf-blue-row{grid-template-columns:1fr}.pf-blue-row .pf-blue-video{max-width:360px}}
+
+/* ===== rebalance (v1.1) ===== */
+/* Motion Graphics: justified rows. Each tile's width follows its file's shape, so every
+   tile in a row is the same height and nothing is cropped or letterboxed. */
+.pf-reel{margin-top:44px;display:grid;gap:14px}
+.pf-reel-row{display:flex;gap:14px;align-items:flex-start}
+.pf-reel-row>.pf-item{flex:var(--r) 1 0%;min-width:0;margin:0}
+.pf-reel .pf-item figcaption{margin-top:10px}
+.pf-reel .pf-item h3{font-size:16px}
+.pf-reel .pf-item figcaption p{font-size:13px;margin-top:2px}
+.pf-reel .pf-slot{border-radius:10px}
+.pf-reel .pf-play-icon{width:52px;height:52px;margin:-26px 0 0 -26px}
+.pf-reel .pf-play-icon::after{left:21px;top:16px;border-width:10px 0 10px 15px}
+
+/* Blue: text column beside the sheet + video, so the row is full */
+.pf-mascot{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(28px,4vw,56px);align-items:center}
+.pf-mascot .pf-blue-row{margin-top:0;max-width:none}
+
+/* closing video: a step down from the hero so the page tapers */
+.pf-short .pf-slot{max-width:880px;margin-inline:auto}
+
+@media (width<=900px){
+  .pf-mascot{grid-template-columns:minmax(0,1fr)}
+  .pf-mascot .pf-blue-row{margin-top:8px}
+}
+@media (width<=760px){
+  .pf-reel{display:block;columns:2;column-gap:10px}
+  .pf-reel-row{display:contents}
+  .pf-reel-row>.pf-item{display:block;break-inside:avoid;margin:0 0 10px}
+  .pf-reel .pf-play-icon{width:44px;height:44px;margin:-22px 0 0 -22px}
+  .pf-reel .pf-play-icon::after{left:17px;top:13px;border-width:9px 0 9px 13px}
+  .pf-reel .pf-item figcaption{margin:6px 0 4px}
+  .pf-blue-row{grid-template-columns:1fr .5625fr;gap:10px}
+  .pf-blue-row .pf-blue-video{max-width:none}
+  .pf-blue-row .pf-play-icon{width:44px;height:44px;margin:-22px 0 0 -22px}
+  .pf-blue-row .pf-play-icon::after{left:17px;top:13px;border-width:9px 0 9px 13px}
+}
+
+/* Blue: give the text column real weight so it balances the media */
+@media (width>900px){.pf-mascot{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}}
+.pf-mascot-copy{padding-left:clamp(0px,2vw,24px);border-left:2px solid var(--blue)}
+.pf-mascot-copy h2{font-size:clamp(64px,9vw,136px);line-height:.9;letter-spacing:-.05em;margin:14px 0 6px;color:var(--blue)}
+.pf-mascot-copy .pf-line{margin-top:10px;font-size:clamp(18px,1.8vw,22px);color:var(--text)}
+@media (width<=900px){.pf-mascot-copy h2{font-size:clamp(56px,14vw,88px)}}
+
+/* Blue: tighter balance between the name column and the media */
+@media (width>900px){
+  .pf-mascot{grid-template-columns:minmax(0,.95fr) minmax(0,1.85fr);gap:clamp(32px,3.5vw,48px)}
+  .pf-mascot-copy h2{font-size:clamp(72px,10vw,150px)}
+}
+/* hero: reveal video + storyboard side by side; stacked on phones, video first */
+.pf-hero-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start;margin-top:56px}
+.pf-hero .pf-hero-pair .pf-slot{margin-top:0}
+.pf-hero-pair .pf-slot--video .pf-play img,.pf-hero-pair .pf-slot--video video{aspect-ratio:16/9;object-fit:cover}
+.pf-hero-board img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+@media (width<=760px){.pf-hero-pair{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:36px}}
+
+/* v44: reveal video + storyboard moved to their own block (.pf-reveal). The pair kept its old
+   56px/36px top margin, meant for sitting under the page title; here it only added an extra gap. */
+.pf-reveal .pf-hero-pair{margin-top:0}

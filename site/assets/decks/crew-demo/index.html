@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>CrewFirst demonstration</title>
+<meta name="description" content="CrewFirst gets construction crews compliant, cleared and on the jobsite faster. Women owned and operated in Sheridan, Wyoming.">
+<style>
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--bg:#0e1113;--pan:#181c1f;--ln:#343b40;--ink:#f2f4f3;--soft:#aeb7bb;--yel:#ddc388;--fld:linear-gradient(115deg,#c0a468,#f2dca4 42%,#d9be80 70%,#b99c60);--grn:#3ad07a;--red:#ff6a57;--k:#121416}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:92px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-stretch:116%;font-weight:800;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(44px,6.6vw,104px)}h2{font-size:clamp(36px,5vw,76px)}h3{font-size:22px;line-height:1.15;letter-spacing:-.01em}p{margin:0;max-width:60ch;text-wrap:pretty}
+img,video{display:block;max-width:100%}.band{padding:clamp(72px,10vw,150px) max(5vw,20px)}.in{max-width:1300px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:2px solid var(--yel);border-radius:4px;background:linear-gradient(115deg,#c9ae72,#f2dca4 45%,#d9be80);color:var(--k);font:700 17px Archivo,sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:#f6ebcd;border-color:#f6ebcd}
+.btn.o{background:#0e111399;color:var(--ink);border-color:#aeb7bb}.btn.o:hover{background:var(--ink);color:var(--k);border-color:var(--ink)}
+:focus-visible{outline:3px solid #7cc4ff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:50;background:#fff;display:grid;place-items:center}#intro video,#intro img{width:min(1100px,96vw);height:auto}#intro.x{pointer-events:none;box-shadow:0 0 90px #0006;animation:land 1s cubic-bezier(.55,.05,.35,1) forwards}#intro.x button{display:none}@keyframes land{45%{transform:translate(calc(var(--x)*.42),calc(var(--y)*.5 - 5vh)) rotate(-9deg) scale(.42)}92%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(13deg) scale(var(--s));opacity:0}}#intro[hidden]{display:none}
+#intro button{position:absolute;bottom:32px;min-height:48px;padding:0 22px;border:2px solid #29292b;border-radius:4px;background:none;color:#29292b;font:700 16px Archivo,sans-serif;cursor:pointer}
+nav{position:fixed;z-index:20;inset:0 0 auto;height:92px;display:flex;align-items:center;gap:30px;padding:0 max(3vw,16px);background:#f6f6f3f7;border-bottom:1px solid #d9d7cf}
+nav img{height:74px;width:auto}nav .h{margin-right:auto}nav a:not(.btn){color:#1f2225;font-weight:600;text-decoration:none}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px}nav .btn{min-height:46px;padding:0 18px;font-size:16px}
+@media(max-width:900px){nav .t{display:none}nav img{height:62px}}
+#story{position:relative;height:500vh;height:500svh;background:#111417}#story.still{height:auto}#pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#111417}#film{position:absolute;left:0;top:92px;width:100%;height:calc(100% - 92px)}
+#shade{position:absolute;inset:0;background:linear-gradient(0deg,#0b0e10e0,#0b0e1099 24%,#0b0e1038 38%,#0b0e1000 47%)}
+#cap{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:174px}#cap h1{font-size:clamp(42px,5.6vw,96px)}#cap p{font-size:clamp(17px,1.5vw,22px);margin-top:12px;min-height:1.5em}
+#cta{position:absolute;left:max(5vw,20px);bottom:92px;display:flex;flex-wrap:wrap;gap:12px;cursor:default}
+#meter{position:absolute;right:max(3vw,16px);top:112px;background:#0e1113eb;border-radius:4px;padding:12px 18px;text-align:right}#meter b{display:block;font-size:clamp(28px,3.2vw,50px);font-stretch:112%;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}#meter span{font-weight:700;font-size:15px}#meter.h b,#meter.h span{color:var(--red)}#meter.g b,#meter.g span{color:var(--grn)}
+#bar{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:44px;height:6px;border-radius:2px;background:#ffffff3d;overflow:hidden}.still #bar{display:none}#bar::before{content:"";display:block;height:100%;width:var(--f,0%);background:var(--yel)}
+@media(max-width:900px){#cap{bottom:212px}#cap h1{font-size:clamp(38px,10.5vw,60px)}#cta{bottom:80px}#cta .btn{min-height:50px}}@media(min-width:460px) and (max-width:900px){#cap{bottom:156px}}@media(max-aspect-ratio:1/1){#film{height:calc(58svh - 92px)}#shade{background:linear-gradient(0deg,#0b0e10 38%,#0b0e1000 58%)}}
+</style>
+<div id="intro" hidden></div>
+<nav aria-label="Main"><a class="h" href="#top"><img src="../crew/logo.webp" width="1400" height="581" alt="CrewFirst Compliance and Consulting"></a><a class="t" href="#software">Software</a><a class="t" href="#who">Who we help</a><a class="t" href="#services">Safety and consulting</a><a class="t" href="#cost">Downtime calculator</a><a class="btn" href="#start" data-w="demo">Request a demo</a></nav>
+<main id="top"><section id="story" aria-label="Scroll: the paperwork gets approved, the crew arrives, the building comes together piece by piece"><div id="pin"><canvas id="film" aria-hidden="true"></canvas><div id="shade"></div>
+<div id="meter"><span>Example: day 1 of waiting</span><b>$0</b></div><div id="cap"><h1>Boots on the ground. Faster.</h1><p>We find what’s holding up your approval. Then we fix it.</p></div>
+<div id="cta"><a class="btn" href="#start" data-w="help">Get my crew cleared</a><a class="btn o" href="#cost">Calculate your downtime</a></div>
+<div id="bar" aria-hidden="true"></div></div></section>
+
+<style>
+#cost .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(36px,6vw,96px);align-items:center}#cost .l{display:grid;gap:30px}#cost label{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-weight:600}#cost output{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;--v:50%}input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--yel) var(--v),#3b4449 var(--v))}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#3b4449}input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--yel)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:5px;background:var(--ink);border:0}input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:5px;background:var(--ink);border:0}
+#cost .r{display:grid;gap:18px;justify-items:start}#sum{font-size:clamp(60px,9.4vw,176px);font-weight:800;font-stretch:110%;letter-spacing:-.045em;line-height:.9;color:var(--yel);font-variant-numeric:tabular-nums}#cost .r p{font-size:19px}#cost small{font-size:15px;color:var(--soft)}
+@media(max-width:900px){#cost .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="cost"><div class="in"><div class="l"><h2 style="font-size:clamp(36px,4vw,60px)">Downtime doesn’t pay.</h2><div id="sl"></div></div><div class="r"><div id="sum" aria-live="off">$62,868</div><p id="how"></p><small>Labor only. No equipment, no lost revenue. Starts at $52.39 an hour, the average cost of a construction worker with benefits (Bureau of Labor Statistics, September 2026).</small><a class="btn" href="#start" data-w="help">Get my crew cleared</a></div></div></section>
+
+<style>
+#diff .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(36px,6vw,96px);align-items:end}#diff p{font-size:20px}
+#line{grid-column:1/-1;list-style:none;margin:clamp(28px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#line li{padding:22px 24px 26px;background:var(--fld);color:var(--k);font:800 clamp(20px,2vw,30px)/1.1 Archivo,sans-serif;font-stretch:112%}#line li:first-child{background:#343b40;color:var(--ink)}#line li:last-child{background:var(--grn)}#line span{display:block;font:500 16px/1.4 Archivo,sans-serif;margin-top:10px}
+@media(max-width:900px){#diff .in{grid-template-columns:minmax(0,1fr)}#line{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="diff" style="padding-bottom:0"><div class="in"><h2>Finding the problem is only half the job.</h2><p>A rejection tells you no. It doesn’t get your crew through the gate. We do the other half.</p>
+<ol id="line"><li>Identify<span>What’s missing, and why it got kicked back</span></li><li>Correct<span>Documents, training, policies</span></li><li>Verify<span>Checked against the contractor’s list</span></li><li>Mobilize<span>Approved. Go to work.</span></li></ol></div></section>
+
+<style>
+#software .hd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px 64px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}.dev{display:inline-block;background:var(--yel);color:var(--k);font-weight:700;padding:6px 12px;border-radius:3px;margin-bottom:20px}
+#app{background:var(--pan);border:1px solid var(--ln);border-radius:10px;box-shadow:0 50px 90px #000a;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+#app header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--ln)}#app header b{font-size:18px}#app header span{color:var(--soft);font-size:15px}
+#subs{padding:12px;border-right:1px solid var(--ln);display:grid;gap:4px;align-content:start}#subs button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;text-align:left;min-height:74px;padding:13px 14px;border:0;border-radius:6px;background:none;color:var(--ink);font:600 17px/1.3 Archivo,sans-serif;cursor:pointer}#subs button:hover{background:#20262a}#subs button[aria-pressed=true]{background:#2a3136}
+#subs small{color:var(--soft);font-size:14px;font-weight:400}#subs .bar{grid-column:1/-1;height:5px;border-radius:3px;background:#3b4449;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--yel);transition:width .5s}.bar i.d{background:var(--grn)}.st{font-size:14px;font-weight:700;color:var(--yel)}.st.d{color:var(--grn)}.st.b{color:var(--red)}
+#det{padding:24px clamp(18px,2.4vw,34px) 30px;min-height:470px}#det>div:first-child{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}#det h3{font-size:28px}
+#det ul{list-style:none;margin:0;padding:0}#det li{border-top:1px solid var(--ln);padding:14px 0;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 14px;align-items:center}#det li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--grn)}#det li.b::before{background:var(--red)}#det li.w::before{background:var(--yel)}#det li b{font-weight:600}#det li p{grid-column:2/-1;color:var(--soft);font-size:15px}
+#det li button{min-height:44px;padding:0 16px;border-radius:4px;border:0;background:var(--yel);color:var(--k);font:700 15px Archivo,sans-serif;cursor:pointer}
+#caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin:clamp(48px,6vw,84px) 0 48px}#caps p{color:var(--soft);margin-top:8px}
+@media(max-width:900px){#software .hd,#app{grid-template-columns:minmax(0,1fr)}#subs{border-right:0;border-bottom:1px solid var(--ln)}#caps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}@media(max-width:560px){#caps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="software"><div class="in"><div class="hd"><div><span class="dev">Platform in development</span><h2>See who’s ready.<br>Fix who isn’t.</h2></div><p>Our software reads the documents, flags the problem and shows the fix. It’s in development. This preview works, so go ahead and fix a crew.</p></div>
+<div id="app"><header><b>North Yard Expansion</b><span>Product preview with made-up companies. Pick one and fix it.</span></header><div id="subs" role="group" aria-label="Subcontractors"></div><div id="det" aria-live="polite"></div></div>
+<p style="height:40px"></p><a class="btn" href="#start" data-w="demo">Request a demo</a></div></section>
+
+<style>
+#who{display:flex;min-height:min(720px,86vh)}#who a{flex:1;display:grid;align-content:end;gap:20px;padding:clamp(40px,5vw,80px) max(5vw,20px);text-decoration:none;transition:flex-grow .6s cubic-bezier(.2,.8,.2,1);background-size:cover;background-position:center}#who a:hover,#who a:focus-visible{flex-grow:1.55}#who h2{font-size:clamp(34px,4vw,60px);max-width:12ch}#who p{max-width:44ch;font-size:18px}#who span{font-weight:700}#who u{font-weight:700;font-size:19px;text-underline-offset:7px;text-decoration-thickness:2px}
+#who .a{color:var(--ink);background-image:linear-gradient(#0e111366,#0e1113f2 78%),url(hero-09.webp)}#who .b{background:var(--fld);color:var(--k)}
+@media(max-width:900px){#who{flex-direction:column}#who a{min-height:440px}}
+</style>
+<section id="who" aria-label="Who we help"><a class="a" href="#start" data-w="demo"><span>For hiring companies</span><h2>Your schedule depends on their readiness.</h2><p>One crew stuck at the gate stalls every crew behind it. Send us the stuck ones.</p><u>Send us a stuck crew</u></a><a class="b" href="#start" data-w="help"><span>For subcontractors</span><h2>You won the work. Let’s get you there.</h2><p>Rejected paperwork. Expired cards. Missing policies. Hand it over and get back to work.</p><u>Get my crew cleared</u></a></section>
+
+<style>
+#services{background:#efe3d0;color:#231d16}#services .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:center}#services figure{margin:0}#services figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}#services figcaption{font-size:14px;margin-top:10px;color:#5f5344}#services .r{display:grid;gap:24px;justify-items:start}#services h2{font-size:clamp(36px,4.6vw,66px)}
+#services ul{list-style:none;margin:8px 0 0;padding:0;width:100%}#services li{padding:13px 0;border-top:1px solid #b9a88d;font-weight:600;font-size:18px}#services .btn{background:#231d16;border-color:#231d16;color:#fff}#services .btn:hover{background:#000}
+@media(max-width:900px){#services .in{grid-template-columns:minmax(0,1fr)}#services figure img{aspect-ratio:4/3}}
+</style>
+<section class="band" id="services"><div class="in"><figure><img src="../crew/crew-sm.webp" loading="lazy" alt="A crew in hard hats and safety vests walks through the open jobsite gate"></figure><div class="r"><h2>Technology where it counts. People where it matters.</h2><p>Software reads the paperwork. It can’t walk your site or train your crew. We do both.</p><ul><li>Getting approved by the contractor</li><li>ISNetworld, Avetta and Veriforce help</li><li>Written safety programs</li><li>Crew safety training</li><li>Jobsite safety checks</li><li>Records and renewals</li></ul><a class="btn" href="#start" data-w="help">Get my crew cleared</a></div></div></section>
+
+
+
+<style>
+#mission{position:relative;min-height:100vh;min-height:100svh;display:grid;align-content:end;overflow:hidden;background:#111417}#mission img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#mission::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e111300 30%,#0e1113e6)}#mission .in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px 64px;align-items:end}#mission h2{font-size:clamp(40px,6.4vw,100px)}#mission b{display:block;margin-top:16px;color:var(--yel);font-size:21px}
+@media(max-width:900px){#mission .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="mission"><img src="../crew/12-l.webp" loading="lazy" alt="The finished building below the Wyoming foothills"><div class="in"><h2>Every requirement matters. So does every day.</h2><p>Everyone gets to work. Everyone goes home.<b>Safety first. CrewFirst.</b></p></div></section>
+
+<style>
+#start{background:var(--fld);color:var(--k)}#start .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(36px,6vw,96px)}#start .l{display:grid;gap:24px;align-content:start}#start h2{font-size:clamp(52px,7.6vw,116px)}#start .l p{font-size:20px}
+form{background:var(--k);color:var(--ink);border-radius:8px;padding:clamp(22px,3vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:18px}form label.f{display:grid;gap:6px;font-weight:600}form .w{grid-column:1/-1}fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600;padding:0;margin-bottom:8px}
+fieldset label{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;border:1.5px solid #59636a;border-radius:4px;font-weight:600;cursor:pointer}fieldset label:has(:checked){border-color:var(--yel);background:#ddc38826}input[type=radio]{accent-color:var(--yel);width:20px;height:20px;margin:0}
+form input:not([type=radio]),textarea{width:100%;min-height:50px;padding:12px;font:16px Archivo,sans-serif;color:var(--ink);background:#20262a;border:1.5px solid #59636a;border-radius:4px}textarea{min-height:104px;resize:vertical}#msg{color:var(--soft)}
+footer{background:#f6f6f3;padding:36px max(5vw,20px);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;font-size:15px;color:#3b4044}footer img{width:210px;height:auto}footer a{color:#1f2225}
+@media(max-width:900px){#start .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="start"><div class="in"><div class="l"><h2>Let’s get to work.</h2><p>Send us the list and the start date.</p></div>
+<form id="f"><fieldset class="w"><legend>What can we do for you?</legend><label><input type="radio" name="w" id="w-demo" value="demo">Request a demo</label><label><input type="radio" name="w" id="w-help" value="help" checked>Get my crew cleared</label></fieldset>
+<label class="f">Your name<input id="nm" autocomplete="name" required></label><label class="f">Company<input id="co" autocomplete="organization"></label><label class="f">Phone or email<input id="ct" required></label><label class="f">Project start date<input id="sd" type="date"></label><label class="f w">What’s holding up your crews?<textarea id="rq"></textarea></label><div class="w"><button class="btn" id="go2">Get my crew cleared</button></div><p class="w" id="msg" role="status">Demonstration. This goes to the sample inbox and nowhere else.</p></form></div></section></main>
+<footer><img src="../crew/logo.webp" width="1400" height="581" alt="CrewFirst"><span>Women owned and operated in Sheridan, Wyoming.</span><span>Site by Goat Rodeo Media</span></footer>
+<script src="demo.js"></script>
+<script src="page.js"></script>
+<script src="hero.js?v=2"></script>
+</body></html>
