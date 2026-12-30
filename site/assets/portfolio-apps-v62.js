@@ -118,7 +118,9 @@
     document.addEventListener('pointerdown', function (e) { if (!ph.contains(e.target)) rest(); }); 
     if (matchMedia('(hover:hover)').matches) ph.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') rest(); });
     function fit() { if (!frame) return; var w = ph.clientWidth, k = w / 390; frame.style.width = '390px'; frame.style.height = Math.ceil(ph.clientHeight / k) + 'px'; frame.style.transform = 'scale(' + k + ')'; }
-    function load() { if (frame) return; frame = document.createElement('iframe'); frame.title = 'Buckshot’s online ordering page, on sample data'; frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms'); frame.src = '/assets/decks/buck-demo/?view=order'; ph.prepend(frame); fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(ph); else addEventListener('resize', fit); }
+    function load() { if (frame) return; frame = document.createElement('iframe'); frame.title = 'Buckshot’s online ordering page, on sample data'; frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms'); frame.src = '/assets/decks/buck-demo/?view=order';
+      // A switch flipped while this page is still starting up would be missed, so tell it again once it is listening.
+      frame.addEventListener('load', function () { [0, 300, 900, 2000, 4000].forEach(function (t) { setTimeout(ping, t); }); }); ph.prepend(frame); fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(ph); else addEventListener('resize', fit); }
     if (deck) deck.parentNode.addEventListener('close', function () { ping(); draw(); });
     var touched = false;
     draw(); near(el, load); near(list, function () { setTimeout(function () { if (!touched && taken < 3) send(); }, 2600); }, '-20% 0px');

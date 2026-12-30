@@ -173,6 +173,7 @@ html:has(.px-pic[open]){overflow:hidden;scrollbar-gutter:stable}
   .pf-page .pj-h{grid-template-columns:minmax(0,1fr);gap:18px}
   .st4>li{grid-column:span 6}
 }
+@container (min-width:701px){.ro-hrs select{font-size:13.5px;padding:0 2px 0 6px}}
 @container (max-width:700px){
   .ro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:auto}
   .ro-ctl{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ro-sw{grid-column:1/-1}
